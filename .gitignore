@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.env
+*.env
+dist/
+vendor/
+content/
+.DS_Store
