@@ -1,11 +1,11 @@
 ---
 name: vuship
-description: Điều phối toàn bộ bộ Vuship — làm web, thiết kế bài, upload lên web, quản lý Fanpage + YouTube — tự động hết mức với cổng duyệt trước khi công khai (help: chọn đúng skill; setup: cài dự án mới, tạo vuship.json + cấu hình bí mật, kiểm tra kết nối; auto "<chủ đề>": 1 chủ đề → bài web + ảnh + SEO + bài Facebook + video YouTube → duyệt → tự hẹn giờ đăng mọi kênh; calendar <số tuần>: lên lịch nội dung nhiều tuần; daily: việc hằng ngày — soạn trả lời bình luận, báo cáo, chuẩn bị bài kế tiếp; schedule: đặt lịch chạy định kỳ; report: số liệu các gói đã đăng). Dùng khi người dùng gõ /vuship, nói "làm từ A đến Z", "đăng bài tự động mọi kênh", "autopilot", "lên lịch nội dung", "bắt đầu dự án mới với vuship", hoặc chưa biết dùng skill nào.
+description: Điều phối toàn bộ bộ Vuship — làm web, thiết kế bài, upload lên web, quản lý Fanpage + YouTube, bảo mật — tự động hết mức với cổng duyệt trước khi công khai (help: chọn đúng skill; setup: cài dự án mới, tạo vuship.json + cấu hình bí mật, kiểm tra kết nối; auto "<chủ đề>": 1 chủ đề → bài web + ảnh + SEO + bài Facebook + video YouTube → duyệt → tự hẹn giờ đăng mọi kênh; calendar <số tuần>: lên lịch nội dung nhiều tuần; daily: việc hằng ngày — soạn trả lời bình luận, báo cáo, chuẩn bị bài kế tiếp; schedule: đặt lịch chạy định kỳ; report: số liệu các gói đã đăng). Dùng khi người dùng gõ /vuship, nói "làm từ A đến Z", "đăng bài tự động mọi kênh", "autopilot", "lên lịch nội dung", "bắt đầu dự án mới với vuship", hoặc chưa biết dùng skill nào.
 ---
 
 # Vuship — điều phối A→Z
 
-Bộ Vuship có 6 skill, chia theo chức năng:
+Bộ Vuship có 7 skill, chia theo chức năng:
 
 | Thư mục | Skill | Việc |
 |---|---|---|
@@ -15,6 +15,7 @@ Bộ Vuship có 6 skill, chia theo chức năng:
 | `3-upload-web` | `/vuship-upload` | Đưa bài lên WordPress: nháp, hẹn giờ, sửa bài, dịch, tải ảnh |
 | `4-fanpage` | `/vuship-fanpage` | Facebook Page: đăng/hẹn giờ, lịch tuần, trả lời bình luận, báo cáo |
 | `4-fanpage` | `/vuship-youtube` | YouTube: upload + hẹn giờ, SEO, Shorts, bình luận, báo cáo |
+| `5-bao-mat` | `/vuship-security` | Bảo mật: khoá file bí mật, chặn commit lộ token, checklist tài khoản, rà soát web, xử lý sự cố |
 
 **Công cụ:** `ap` = `python3 ~/.vuship/engine/ap.py` (Python 3.9+, chỉ thư viện chuẩn). Luôn chạy **trong thư mục dự án** (nơi có `vuship.json`), gõ đủ đường dẫn mỗi lần.
 **Tài liệu:** `~/.vuship/templates/` — `setup.md` (cấu hình), `package-format.md` (gói nội dung, bắt buộc), `article-design.md`, `channel-playbook.md`.
@@ -41,6 +42,7 @@ Hỏi người dùng muốn gì (1 câu), rồi chỉ đúng skill + câu lệnh
 4. Hướng dẫn người dùng **tự** điền `~/.config/vuship/<tên>.env` theo `templates/setup.md` (WordPress Application Password, Facebook Page token, YouTube OAuth). **Không** xin họ dán mật khẩu/token vào chat; không tự mở file .env để đọc giá trị.
 5. YouTube: `ap yt auth` (mở trình duyệt, người dùng tự đăng nhập và chọn kênh).
 6. `ap doctor` → bảng: kênh · trạng thái · việc còn thiếu. Kênh nào `loi` → nói rõ cách sửa; vẫn dùng được các kênh còn lại.
+7. **Bảo mật:** `ap security check --fix` (quyền file 600, `.gitignore`, git hook chặn commit lộ token) → chạy tiếp `/vuship-security accounts` cùng người dùng.
 
 ### auto "<chủ đề>" — luồng A→Z bắt buộc
 

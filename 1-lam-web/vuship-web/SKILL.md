@@ -32,7 +32,8 @@ description: Làm website từ A→Z bằng AI kết hợp bộ Vubuild (new "<m
 [4. Xem thử]        chạy local, mở bằng trình duyệt, chụp màn hình desktop + mobile cho người dùng xem
 [5. 🛑 Duyệt]        người dùng duyệt giao diện + nội dung
 [6. Lên mạng]       A: zip theme (script trên) + hướng dẫn cài · B/C: /vu-ship → /vu-devops deploy (hỏi trước)
-[7. Nối Vuship]     /vuship setup để đăng bài, fanpage, YouTube tự động
+[7. Bảo mật]       /vu-security audit + deps trước khi lên mạng; /vuship-security setup cho repo
+[8. Nối Vuship]     /vuship setup để đăng bài, fanpage, YouTube tự động
 ```
 
 Theme WordPress mới nên có sẵn: custom post type cần thiết (đặt `show_in_rest => true` để đăng được qua API), trang liên hệ/CTA, khối Gutenberg cho bài viết, schema cơ bản, tương thích RankMath/Yoast + Polylang nếu đa ngôn ngữ. Theme `mekatrip` là ví dụ tham khảo nếu máy có.

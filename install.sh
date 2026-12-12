@@ -32,7 +32,7 @@ for d in "$ROOT"/[0-9]-*/*/; do
 done
 
 VUB=""
-for c in "$ROOT/vendor/vubuild/skills" "$ROOT/../vubuild/skills"; do
+for c in "$ROOT/../vubuild/skills" "$ROOT/vubuild/skills"; do
   if [ -d "$c" ]; then VUB="$(cd "$c" && pwd)"; break; fi
 done
 echo "Skill Vubuild (làm web):"
@@ -44,11 +44,16 @@ else
   echo "  Chưa có Vubuild — /vuship-web sẽ thiếu quy trình code (các skill đăng bài vẫn chạy)."
 fi
 
+if [ -d "$ROOT/.git" ]; then
+  (cd "$ROOT" && python3 "$ROOT/engine/ap.py" security hook >/dev/null 2>&1 && echo "Đã cài git hook chặn commit lộ bí mật cho repo vuship") || true
+fi
+
 cat <<EOF
 
 Xong. Vuship nằm ở $ROOT (lối tắt ~/.vuship).
 Bước tiếp:
   1. Mở Claude Code tại thư mục dự án (web của bạn).
   2. Gõ:  /vuship setup
-  3. Sau đó:  /vuship auto "chủ đề bài viết"
+  3. Bảo mật: /vuship-security setup
+  4. Sau đó:  /vuship auto "chủ đề bài viết"
 EOF

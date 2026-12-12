@@ -3,6 +3,5 @@ __pycache__/
 .env
 *.env
 dist/
-vendor/
 content/
 .DS_Store

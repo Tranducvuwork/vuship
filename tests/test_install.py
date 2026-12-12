@@ -6,7 +6,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILLS = ["vuship", "vuship-web", "vuship-design", "vuship-upload", "vuship-fanpage", "vuship-youtube"]
+SKILLS = ["vuship", "vuship-web", "vuship-design", "vuship-upload", "vuship-fanpage", "vuship-youtube", "vuship-security"]
 
 
 def sh(script, home, **extra):
@@ -57,7 +57,7 @@ class InstallTest(unittest.TestCase):
         names = zipfile.ZipFile(zips[0]).namelist()
         self.assertIn("vuship/install.sh", names)
         self.assertIn("vuship/0-bat-dau/vuship/SKILL.md", names)
-        self.assertTrue(any(n.startswith("vuship/vendor/vubuild/skills/vu-flow/") for n in names))
+        self.assertTrue(any(n.startswith("vuship/vubuild/skills/vu-flow/") for n in names))
         self.assertFalse(any(n.endswith(".env") or "token.json" in n or "/.git/" in n for n in names))
 
 

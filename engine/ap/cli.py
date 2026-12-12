@@ -30,6 +30,18 @@ def build() -> argparse.ArgumentParser:
     a.add_argument("--channels", default="web,fb,yt")
     a.add_argument("--post-type", default="post")
 
+    # ----- security -----
+    sc = sub.add_parser("security", help="Bảo mật: quét bí mật, git hook, kiểm tra quyền file").add_subparsers(dest="cmd", required=True)
+    a = sc.add_parser("scan", help="Quét token/mật khẩu lọt (mặc định: file trong dự án)")
+    a.add_argument("path", nargs="?", default=".")
+    a.add_argument("--staged", action="store_true", help="chỉ file đang chuẩn bị commit")
+    a.add_argument("--history", action="store_true", help="toàn bộ lịch sử git")
+    a.add_argument("--quiet", action="store_true", help="in ngắn ra stderr (dùng trong git hook)")
+    a = sc.add_parser("hook", help="Cài git pre-commit chặn commit lộ bí mật")
+    a.add_argument("--force", action="store_true")
+    a = sc.add_parser("check", help="Kiểm tra quyền file .env, .gitignore, hook, bí mật trong dự án")
+    a.add_argument("--fix", action="store_true", help="tự sửa quyền file, .gitignore, cài hook")
+
     # ----- pack -----
     pk = sub.add_parser("pack", help="Gói nội dung").add_subparsers(dest="cmd", required=True)
     a = pk.add_parser("init")
@@ -150,9 +162,34 @@ def run(argv: list[str]) -> int:
                          langs=_split(args.langs), channels=_split(args.channels), post_type=args.post_type))
         return 0
 
+    if g == "security":
+        from . import security as sec
+        if c == "scan":
+            mode = "staged" if args.staged else "history" if args.history else "files"
+            hits = sec.scan(Path(args.path), mode)
+            if args.quiet:
+                for h in hits:
+                    print(f"  {h['file']}:{h['line']}  {h['loai']}  {h['trich']}", file=sys.stderr)
+            else:
+                out({"che_do": mode, "phat_hien": hits,
+                     "ket_qua": "SẠCH" if not hits else "CÓ BÍ MẬT — gỡ ra, đổi (thu hồi) token đã lộ"})
+            return 1 if hits else 0
+        try:
+            if c == "hook":
+                out(sec.install_hook(Path.cwd(), force=args.force))
+            elif c == "check":
+                r = sec.check(Path.cwd(), fix=args.fix)
+                out(r)
+                return 0 if r["ket_qua"] == "ĐẠT" else 2
+        except RuntimeError as e:
+            raise ApError(str(e)) from None
+        return 0
+
     if g == "doctor":
         rep = {"profile_file": str(PROFILE_FILE) if PROFILE_FILE else None,
                "env_file": str(ENV_FILE), "env_ton_tai": ENV_FILE.exists(), "tu_cam": len(qa.banned_words())}
+        from .security import permission_warnings
+        rep["bao_mat"] = permission_warnings() or "OK"
         for name, mod, cls in (("wp", "wp", "WP"), ("fb", "fb", "FB"), ("yt", "yt", "YT")):
             try:
                 m = __import__(f"ap.{mod}", fromlist=[cls])
