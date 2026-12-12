@@ -24,7 +24,7 @@ Quy tắc: bài FB có link phải đăng **≥1h sau** giờ lên web (check ch
 
 [CTA: Đọc lịch trình đầy đủ 👇 / Nhắn tin để nhận báo giá]
 
-#MekaTrip #HaGiang #VietnamTravel   (3–5 hashtag)
+#ThươngHiệu #ChủĐề #NgáchKhácHàng   (3–5 hashtag, lấy `hashtags` trong vuship.json làm thẻ đầu)
 ```
 
 - 300–600 ký tự. Link không viết trong text khi đăng kèm ảnh — script tự thêm link cuối caption; bài chỉ có link → dùng bài link preview (bỏ `image`).
@@ -33,15 +33,15 @@ Quy tắc: bài FB có link phải đăng **≥1h sau** giờ lên web (check ch
 
 ## YouTube
 
-- **Video dài** (3–8 phút): hook 5 giây đầu, chương (00:00 …) trong mô tả, CTA đọc bài web `{web:en}` + đặt tour.
+- **Video dài** (3–8 phút): hook 5 giây đầu, chương (00:00 …) trong mô tả, CTA đọc bài web `{web:<lang>}` + `cta` của dự án.
 - **Shorts** (≤60s, dọc 9:16): cắt từ video dài hoặc dựng từ ảnh bài web + voice; tiêu đề có `#shorts`.
 - Tiêu đề ≤70 ký tự hiển thị đầy đủ (giới hạn cứng 100), từ khoá đầu câu. Mô tả: 2 dòng đầu chứa từ khoá + link; sau đó chương, nguồn, hashtag (≤3).
-- Tags: 8–15 thẻ, tổng ≤450 ký tự. Category 19 (Travel & Events). `lang` theo ngôn ngữ thoại.
+- Tags: 8–15 thẻ, tổng ≤450 ký tự. Category theo `yt_category` trong vuship.json (22 People & Blogs, 19 Travel, 27 Education, 28 Science & Tech, 26 Howto & Style). `lang` theo ngôn ngữ thoại.
 - Thumbnail 1280×720: chủ thể to, ≤5 từ, không giật tít sai nội dung.
-- Dựng video: `/vu-media video` + `/vu-media audio`; nếu máy có `~/mmo/youtube/pipeline` (ảnh, giọng, render, short, thumbnail) hoặc app xuongvideo thì dùng lại.
+- Dựng video: `/vu-media video` + `/vu-media audio`; dự án/máy có pipeline video riêng (ghi ở `video_pipeline` trong vuship.json) thì dùng lại.
 - **Lưu ý API**: dự án Google Cloud chưa qua kiểm duyệt (audit) của YouTube → video upload bằng API bị khoá ở chế độ riêng tư. Cần đăng ký "YouTube API Services Audit" cho dự án, hoặc đặt video công khai thủ công trong Studio.
 
 ## Bình luận & tin nhắn
 
-- `/fb-page comments` và `/yt-channel comments`: đọc bình luận mới → AI soạn trả lời theo giọng thương hiệu → người dùng duyệt cả lô → mới gửi. Câu hỏi giá/đặt tour → hướng sang Messenger/WhatsApp/Get Quote, không báo giá trên bình luận nếu không có facts.
+- `/vuship-fanpage comments` và `/vuship-youtube comments`: đọc bình luận mới → AI soạn trả lời theo giọng thương hiệu → người dùng duyệt cả lô → mới gửi. Câu hỏi giá/đặt hàng → hướng sang Messenger hoặc `cta.url`, không báo giá trên bình luận nếu không có facts.
 - Không lưu tên/ID người bình luận vào file.

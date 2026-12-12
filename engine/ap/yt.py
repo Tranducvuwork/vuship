@@ -12,7 +12,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
-from .common import CONFIG_DIR, ApError, http, now, parse_time
+from .common import CONFIG_DIR, PROFILE, ApError, http, now, parse_time
 
 SCOPES = ["https://www.googleapis.com/auth/youtube.upload", "https://www.googleapis.com/auth/youtube",
           "https://www.googleapis.com/auth/youtube.force-ssl", "https://www.googleapis.com/auth/yt-analytics.readonly"]
@@ -144,7 +144,7 @@ class YT:
 
     # ---------- ghi ----------
     def upload(self, *, file: str, title: str, description: str = "", tags: list[str] | None = None,
-               category: str = "19", privacy: str = "private", publish_at: str | None = None,
+               category: str | None = None, privacy: str = "private", publish_at: str | None = None,
                lang: str | None = None, made_for_kids: bool = False, thumbnail: str | None = None,
                playlist: str | None = None) -> dict[str, Any]:
         path = Path(file)
@@ -157,7 +157,7 @@ class YT:
                 raise ApError("publishAt phải ở tương lai (cách hiện tại > 15 phút)")
             status.update(privacyStatus="private", publishAt=dt.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z"))
         snippet: dict[str, Any] = {"title": title[:100], "description": description[:5000], "tags": tags or [],
-                                   "categoryId": category}
+                                   "categoryId": category or PROFILE.get("yt_category", "22")}
         if lang:
             snippet["defaultLanguage"] = snippet["defaultAudioLanguage"] = lang
         size = path.stat().st_size
