@@ -35,7 +35,7 @@ description: Thiết kế và xây giao diện web/mobile (design: hướng thi�
 | `style` | Sửa giao diện, Tailwind/CSS, dark mode, accessible (WCAG AA) |
 | `ux` | Review UX: luồng, nhãn, lỗi, trải nghiệm tính năng AI (chờ, hủy, sửa kết quả) |
 | `perf` | React chậm: re-render, bundle lớn, waterfall dữ liệu, ảnh chưa tối ưu |
-| `mobile` | Tính năng app di động (theo stack: React Native, Flutter, SwiftUI, Kotlin) |
+| `mobile` | Tính năng app di động (React Native, Flutter, SwiftUI). App Android native Kotlin/Compose hoặc gắn quảng cáo trong app → dùng `/vu-android` |
 | `page` | Landing page / trang marketing dựng nhanh, có copy và CTA |
 | `webmcp` | Mở hành động của trang thành tool có schema để agent trong trình duyệt gọi được |
 

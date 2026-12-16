@@ -1,6 +1,6 @@
 # Vubuild — quy trình làm web cho Claude Code
 
-25 skill quy trình (Engineer + Marketing), chuẩn Human-in-the-Loop, tiếng Việt. `install.sh` của Vuship tự cài các skill này; `/vuship-web` và `/vuship-security` dùng chúng.
+26 skill quy trình (Engineer + Marketing, có làm app Android), chuẩn Human-in-the-Loop, tiếng Việt. `install.sh` của Vuship tự cài các skill này; `/vuship-web` và `/vuship-security` dùng chúng.
 
 ## Skill có sẵn
 
@@ -23,6 +23,7 @@
 |---|---|
 | `/vu-ask` | ask · advise · sowat · bro · sumup · watzup · level · think |
 | `/vu-frontend` | design · build · style · ux · perf · mobile · page · webmcp |
+| `/vu-android` | roadmap · update · new · build · ui · review · polish · ads · perf · test · release (Kotlin/Compose, Material 3, AdMob) |
 | `/vu-backend` | api · db · framework · auth · payment · shopify · agentize |
 | `/vu-devops` | infra · git · github · worktree · vault · deploy |
 | `/vu-security` | threat · audit · secrets · deps · red-team · intel |
@@ -61,4 +62,10 @@ Bản gốc của tác giả nằm ở thư mục `vubuild` cạnh `vuship`. S�
 
 ```bash
 bash scripts/sync-vubuild.sh
+```
+
+Skill ngoài dùng kèm `/vu-android` (Android & AdMob chính thức của Google, ui-ux-pro-max) — tải/cập nhật:
+
+```bash
+bash vubuild/scripts/sync-google-skills.sh
 ```

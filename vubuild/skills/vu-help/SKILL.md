@@ -46,6 +46,9 @@ Skill này **không viết code, không sửa file**. Nó chỉ đọc yêu cầ
 | Ra mắt tính năng (sản phẩm + marketing) | `/vu-launch` |
 | Hỏi, tư vấn, chọn ưu tiên, tóm tắt | `/vu-ask` |
 | Giao diện web/mobile, landing page | `/vu-frontend` |
+| App Android (Kotlin/Compose), UI/UX Material 3, gắn quảng cáo AdMob, lên CH Play | `/vu-android` |
+| Review UI/UX app Android, làm app đẹp hơn, nên thêm tính năng gì | `/vu-android review` → `/vu-android polish` |
+| Lên kế hoạch tổng cho app (sản phẩm + marketing + ads), xử lý yêu cầu cập nhật | `/vu-android roadmap` · `/vu-android update` |
 | API, database, đăng nhập, thanh toán, Shopify | `/vu-backend` |
 | Git, GitHub, CI/CD, Docker, deploy, secrets | `/vu-devops` |
 | Bảo mật, threat model, quét secrets/dependency | `/vu-security` |
@@ -57,6 +60,8 @@ Skill này **không viết code, không sửa file**. Nó chỉ đọc yêu cầ
 | Ảnh, logo, video, âm thanh, 3D | `/vu-media` |
 | Nghiên cứu thị trường, đối thủ, giá, thương hiệu | `/vu-mkt-strategy` |
 | Chiến dịch, quảng cáo, affiliate, referral | `/vu-campaign` |
+
+> "Quảng cáo" có 2 nghĩa: **chạy quảng cáo kéo khách** (trả tiền cho Google/Meta) → `/vu-campaign`; **đặt quảng cáo trong app để kiếm tiền** (AdMob banner, interstitial, rewarded) → `/vu-android ads`.
 | Copy, SEO, email, social, slides | `/vu-content` |
 | Đo lường, A/B test, tối ưu form/onboarding | `/vu-cro-analytics` |
 

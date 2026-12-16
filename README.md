@@ -12,7 +12,7 @@ Bộ skill cho **Claude Code**. Cài 1 lần, sau đó chỉ cần gọi skill l
 | `3-upload-web/` | `/vuship-upload` | Đưa bài lên WordPress: nháp, hẹn giờ, sửa, dịch, tải ảnh |
 | `4-fanpage/` | `/vuship-fanpage` · `/vuship-youtube` | Fanpage Facebook và kênh YouTube: đăng/hẹn giờ, bình luận, báo cáo |
 | `5-bao-mat/` | `/vuship-security` | Bảo mật: khoá file bí mật, chặn commit lộ token, checklist tài khoản, rà soát web, xử lý khi lộ token |
-| `vubuild/` | `/vu-*` | 25 skill quy trình làm web của Vubuild (brainstorm → plan → code → review → ship, có `/vu-security`) — được cài cùng |
+| `vubuild/` | `/vu-*` | 26 skill quy trình của Vubuild (làm web + app Android `/vu-android`) (brainstorm → plan → code → review → ship, có `/vu-security`) — được cài cùng |
 | `engine/` | — | Bộ máy `ap` (Python, không cần cài thư viện) gọi WordPress / Facebook / YouTube API |
 | `templates/` | — | Hướng dẫn cấu hình, khung bài, playbook kênh, từ cấm |
 | `examples/` | — | Hồ sơ dự án mẫu (mekatrip – web du lịch 3 ngôn ngữ) |
