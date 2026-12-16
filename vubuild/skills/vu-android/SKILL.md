@@ -23,7 +23,8 @@ description: Làm app Android native (Kotlin + Jetpack Compose) và đặt quả
 [5. Chạy & kiểm tra]       -> ./gradlew assembleDebug + lint + test; chạy emulator: điện thoại + tablet/foldable,
             │                  dark mode, font scale 200%, TalkBack, xoay màn hình; xem logcat
             ▼
-[6. Audit]                 -> Checklist M3 (references/android-ux-m3.md) + checklist chính sách ads → Pass/Partial/Fail
+[6. Audit]                 -> Checklist M3 (references/android-ux-m3.md) + checklist chính sách ads
+            │                  + checklist đặt tên (references/coding-style.md §7) → Pass/Partial/Fail
             │
             ▼
 [7. Handoff]               -> Ảnh chụp, file thay đổi, kết quả audit, việc người dùng phải tự làm
@@ -49,14 +50,15 @@ description: Làm app Android native (Kotlin + Jetpack Compose) và đặt quả
 ## Quy tắc vận hành bắt buộc
 
 1. **Theo stack đang dùng.** Không chuyển XML → Compose, không đổi DI (Hilt/Koin), không thêm thư viện khi chưa hỏi. App mới mặc định: Kotlin, Compose + Material 3, version catalog, Hilt hoặc Koin, Navigation (Navigation 3 nếu dự án mới), Coroutines/Flow, Room/DataStore.
-2. **Kiến trúc chuẩn Android:** UI (Composable không giữ logic) → ViewModel (`StateFlow<UiState>`, một nguồn sự thật) → Repository. Thu thập state bằng `collectAsStateWithLifecycle()`. Không gọi mạng/DB trên main thread.
-3. **UI/UX theo Material 3** — bắt buộc đọc `references/android-ux-m3.md` khi ở chế độ `new`, `build` có giao diện, `ui`, `ads`, `review`, `polish`. Với `review` và `polish` đọc thêm `references/ui-review.md` và làm đúng quy trình trong đó: review dựa trên ảnh chụp thật (không đoán), mỗi phát hiện có bằng chứng, dừng chờ người dùng chọn mục làm; `polish` luôn có ảnh trước/sau và không đổi luồng/hành vi. Màu/chữ/bo góc lấy từ `MaterialTheme`, không hardcode; touch target ≥ 48dp; edge-to-edge (bắt buộc từ targetSdk 35); điều hướng đổi theo độ rộng màn (bottom bar / rail / drawer).
-4. **Quảng cáo phục vụ trải nghiệm, không phá trải nghiệm** — bắt buộc đọc `references/ads-placement.md` trước khi đề xuất hay code bất kỳ quảng cáo nào. Không bao giờ: interstitial lúc mở app/thoát app/giữa thao tác, ads trên lock screen, ads giả giao diện app, ads đè lên nút bấm, tự bấm hoặc khuyến khích bấm quảng cáo.
-5. **Luôn dùng TEST ad unit ID và test device khi dev.** Chỉ thay bằng ad unit thật khi người dùng tự đưa ID và duyệt. Không bao giờ bấm vào quảng cáo thật để thử.
-6. **Không báo "xong" khi chưa build và chạy được.** Tối thiểu `./gradlew assembleDebug lint testDebugUnitTest` qua; có giao diện thì xem trên emulator ở ≥ 2 kích thước. Không chạy được emulator → nói rõ phần nào chưa kiểm chứng.
-7. **Việc chỉ người dùng làm được** (tạo tài khoản AdMob/Play Console, nhập thông tin thanh toán, ký app bằng keystore thật, bấm phát hành) — ghi vào handoff, không tự làm.
-8. **Mọi app có APP-PLAN.md.** `roadmap` và `update` bắt buộc đọc `references/app-lifecycle.md`. Trước khi thêm tính năng, chạy quảng cáo kéo người dùng hay tăng tần suất ads: nói rõ giúp KPI nào và chỉ số bảo vệ nào (retention, rating, crash/ANR) có thể bị ảnh hưởng. Chính sách Google và crash luôn ưu tiên trước tính năng. Không chạy quảng cáo kéo người dùng khi retention chưa đạt mục tiêu.
-9. `perf`: đo trước, sửa, đo lại — báo số liệu trước/sau. `release`: chạy lại checklist chính sách ads ở bước 6.
+2. **Đặt tên theo coding style của team** — bắt buộc đọc `references/coding-style.md` trước khi viết hoặc review code Kotlin/XML (biến camelCase tiếng Anh đúng trật tự, boolean `is…`, `{Name}Activity/Fragment/Adapter/Entity`, `{name}Repository`, `On…Listener` + `on…`, layout `activity_/fragment_/item_…` khớp tên class). Code mới theo quy ước; không đổi tên hàng loạt code cũ khi chưa được duyệt. Bước 6 (Audit) chạy thêm checklist §7 của file đó.
+3. **Kiến trúc chuẩn Android:** UI (Composable không giữ logic) → ViewModel (`StateFlow<UiState>`, một nguồn sự thật) → Repository. Thu thập state bằng `collectAsStateWithLifecycle()`. Không gọi mạng/DB trên main thread.
+4. **UI/UX theo Material 3** — bắt buộc đọc `references/android-ux-m3.md` khi ở chế độ `new`, `build` có giao diện, `ui`, `ads`, `review`, `polish`. Với `review` và `polish` đọc thêm `references/ui-review.md` và làm đúng quy trình trong đó: review dựa trên ảnh chụp thật (không đoán), mỗi phát hiện có bằng chứng, dừng chờ người dùng chọn mục làm; `polish` luôn có ảnh trước/sau và không đổi luồng/hành vi. Màu/chữ/bo góc lấy từ `MaterialTheme`, không hardcode; touch target ≥ 48dp; edge-to-edge (bắt buộc từ targetSdk 35); điều hướng đổi theo độ rộng màn (bottom bar / rail / drawer).
+5. **Quảng cáo phục vụ trải nghiệm, không phá trải nghiệm** — bắt buộc đọc `references/ads-placement.md` trước khi đề xuất hay code bất kỳ quảng cáo nào. Không bao giờ: interstitial lúc mở app/thoát app/giữa thao tác, ads trên lock screen, ads giả giao diện app, ads đè lên nút bấm, tự bấm hoặc khuyến khích bấm quảng cáo.
+6. **Luôn dùng TEST ad unit ID và test device khi dev.** Chỉ thay bằng ad unit thật khi người dùng tự đưa ID và duyệt. Không bao giờ bấm vào quảng cáo thật để thử.
+7. **Không báo "xong" khi chưa build và chạy được.** Tối thiểu `./gradlew assembleDebug lint testDebugUnitTest` qua; có giao diện thì xem trên emulator ở ≥ 2 kích thước. Không chạy được emulator → nói rõ phần nào chưa kiểm chứng.
+8. **Việc chỉ người dùng làm được** (tạo tài khoản AdMob/Play Console, nhập thông tin thanh toán, ký app bằng keystore thật, bấm phát hành) — ghi vào handoff, không tự làm.
+9. **Mọi app có APP-PLAN.md.** `roadmap` và `update` bắt buộc đọc `references/app-lifecycle.md`. Trước khi thêm tính năng, chạy quảng cáo kéo người dùng hay tăng tần suất ads: nói rõ giúp KPI nào và chỉ số bảo vệ nào (retention, rating, crash/ANR) có thể bị ảnh hưởng. Chính sách Google và crash luôn ưu tiên trước tính năng. Không chạy quảng cáo kéo người dùng khi retention chưa đạt mục tiêu.
+10. `perf`: đo trước, sửa, đo lại — báo số liệu trước/sau. `release`: chạy lại checklist chính sách ads ở bước 6.
 
 ## Dùng skill chuyên sâu bên ngoài (nếu đã cài)
 
